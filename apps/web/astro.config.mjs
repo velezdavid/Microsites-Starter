@@ -48,6 +48,8 @@ const previewRoutes = () => ({
       if (!previewSite && !(command === "dev" && localVisualEditing)) return;
       injectRoute({ pattern: "/api/preview/enable", entrypoint: "./src/preview/enable.ts", prerender: false });
       injectRoute({ pattern: "/api/preview/disable", entrypoint: "./src/preview/disable.ts", prerender: false });
+      injectRoute({ pattern: "/api/preview/mint", entrypoint: "./src/preview/mint.ts", prerender: false });
+      injectRoute({ pattern: "/api/preview/share", entrypoint: "./src/preview/share.ts", prerender: false });
     },
     /**
      * The preview site's pages set `X-Robots-Tag: noindex` themselves (SitePage/EditorialSitePage), but a
