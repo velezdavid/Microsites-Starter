@@ -275,7 +275,9 @@ export class EditorialContent {
     const awardSlugs = new Set(this.awards.map((a) => a.slug));
 
     this.editions = raw.editions
-      .filter((e) => awardSlugs.has(e.award))
+      // Without a publish date an edition is still being drafted: every date shown across the
+      // site (cards, tables, "last edition" notes) assumes one, so it isn't ready to appear yet.
+      .filter((e) => awardSlugs.has(e.award) && !!e.publishedAt)
       .map((e) => ({
         id: e._id,
         award: e.award,
