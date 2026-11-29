@@ -5,6 +5,7 @@ import { schemaTypes } from "@microsites/schemas";
 import { siteScopedTypes, siteTemplates, structure } from "./structure";
 import { previewTool } from "./presentation";
 import { previewSites } from "./preview-sites";
+import { copyPreviewLinkAction } from "./previewLinkAction";
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID;
 const dataset = process.env.SANITY_STUDIO_DATASET || "production";
@@ -28,5 +29,8 @@ export default defineConfig({
     types: schemaTypes,
     // Site-scoped documents are created from each site's lists, with the site preset.
     templates: (prev) => [...prev.filter((t) => !siteScopedTypes.includes(t.id)), ...siteTemplates],
+  },
+  document: {
+    actions: (prev, context) => (context.schemaType === "article" ? [...prev, copyPreviewLinkAction] : prev),
   },
 });
