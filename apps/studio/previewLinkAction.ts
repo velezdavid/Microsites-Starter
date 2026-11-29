@@ -6,10 +6,10 @@ import { previewSites } from "./preview-sites";
 /** Public path of a document on its site, mirroring presentation.ts's LOCATIONS resolvers. */
 function pathOf(doc: Record<string, unknown> | null, type: string): string | null {
   if (!doc) return null;
-  if (type === "article") {
-    const slug = (doc.slug as { current?: string } | undefined)?.current;
-    return slug ? `/actualidad/${slug}` : null;
-  }
+  const slug = (doc.slug as { current?: string } | undefined)?.current;
+  if (!slug) return null;
+  if (type === "article") return `/actualidad/${slug}`;
+  if (type === "organization") return `/empresas/${slug}`;
   return null;
 }
 

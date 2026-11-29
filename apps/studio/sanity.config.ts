@@ -7,6 +7,8 @@ import { previewTool } from "./presentation";
 import { previewSites } from "./preview-sites";
 import { copyPreviewLinkAction } from "./previewLinkAction";
 
+const PREVIEW_LINK_TYPES = new Set(["article", "organization"]);
+
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID;
 const dataset = process.env.SANITY_STUDIO_DATASET || "production";
 // Local Astro dev server (apps/studio/.env.development); replaces the deployed preview sites in `sanity dev`.
@@ -31,6 +33,6 @@ export default defineConfig({
     templates: (prev) => [...prev.filter((t) => !siteScopedTypes.includes(t.id)), ...siteTemplates],
   },
   document: {
-    actions: (prev, context) => (context.schemaType === "article" ? [...prev, copyPreviewLinkAction] : prev),
+    actions: (prev, context) => (PREVIEW_LINK_TYPES.has(context.schemaType) ? [...prev, copyPreviewLinkAction] : prev),
   },
 });
