@@ -134,7 +134,9 @@ const H = (headingLevel === 2 ? "h2" : "h3") as "h2" | "h3";
     width: 32px;
     flex: none;
   }
-  .card--sponsored {
+  /* "ranked"/"compact" are plain list rows, not boxed cards: the sponsored badge already
+     marks them, so the background+padding stays only where a card box makes visual sense. */
+  .card--sponsored:not(.card--ranked):not(.card--compact) {
     background: #f6f2ea;
     padding: 16px;
   }
