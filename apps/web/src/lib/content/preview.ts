@@ -37,6 +37,35 @@ export function previewCookieHeader(): string {
 
 export const clearPreviewCookieHeader = () => `${PREVIEW_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None; Partitioned`;
 
+/* ---------- Share link (long-lived, for sending a specific page to someone outside the Studio) ---------- */
+
+const SHARE_TTL_SECONDS = 60 * 60 * 24 * 180; // ~6 months: long enough for a client review, not forever.
+
+/** Signed token for `path`, to open it in preview without going through the Studio's one-hour secret. */
+export function shareLinkToken(path: string): string {
+  const key = readToken();
+  if (!key) throw new Error("Missing SANITY_API_READ_TOKEN");
+  const expires = String(Math.floor(Date.now() / 1000) + SHARE_TTL_SECONDS);
+  return `${expires}.${sign(`${path}.${expires}`, key)}`;
+}
+
+function validShareToken(path: string, token: string | undefined): boolean {
+  const key = readToken();
+  if (!key || !token) return false;
+  const [expires, signature = ""] = token.split(".");
+  if (!expires || Number(expires) * 1000 < Date.now()) return false;
+  const expected = Buffer.from(sign(`${path}.${expires}`, key));
+  const actual = Buffer.from(signature);
+  return expected.length === actual.length && timingSafeEqual(expected, actual);
+}
+
+/** Validates a share link (`path` + `token` query params) and returns the cookie header to set, or undefined. */
+export function validateShareLink(url: URL): string | undefined {
+  const path = url.searchParams.get("path") ?? "";
+  const token = url.searchParams.get("token") ?? undefined;
+  return path && validShareToken(path, token) ? previewCookieHeader() : undefined;
+}
+
 function validPreviewCookie(value: string | undefined): boolean {
   const key = readToken();
   if (!key || !value) return false;

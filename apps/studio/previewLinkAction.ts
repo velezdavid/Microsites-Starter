@@ -1,11 +1,7 @@
 import { useState } from "react";
 import type { DocumentActionComponent } from "sanity";
-import { useClient } from "sanity";
 import { useToast } from "@sanity/ui/toast";
-import { createPreviewSecret } from "@sanity/preview-url-secret/create-secret";
 import { previewSites } from "./preview-sites";
-
-const API_VERSION = "2026-10-01";
 
 /** Public path of a document on its site, mirroring presentation.ts's LOCATIONS resolvers. */
 function pathOf(doc: Record<string, unknown> | null, type: string): string | null {
@@ -19,7 +15,6 @@ function pathOf(doc: Record<string, unknown> | null, type: string): string | nul
 
 export const copyPreviewLinkAction: DocumentActionComponent = (props) => {
   const { type, draft, published } = props;
-  const client = useClient({ apiVersion: API_VERSION });
   const toast = useToast();
   const [loading, setLoading] = useState(false);
 
@@ -36,13 +31,16 @@ export const copyPreviewLinkAction: DocumentActionComponent = (props) => {
     onHandle: async () => {
       setLoading(true);
       try {
-        const { secret } = await createPreviewSecret(client, "studio-action", window.location.origin);
-        const url = `${site.url}/api/preview/enable?sanity-preview-secret=${secret}&sanity-preview-pathname=${encodeURIComponent(path)}`;
-        await navigator.clipboard.writeText(url);
+        // Valid for months (see shareLinkToken), not the one-hour secret Presentation itself uses:
+        // this link is meant to be sent outside the Studio, e.g. to a client for review.
+        const res = await fetch(`${site.url}/api/preview/mint?path=${encodeURIComponent(path)}`);
+        if (!res.ok) throw new Error(await res.text());
+        const { url: sharePath } = (await res.json()) as { url: string };
+        await navigator.clipboard.writeText(`${site.url}${sharePath}`);
         toast.push({
           status: "success",
           title: "Enlace copiado",
-          description: "Ábrelo en una pestaña normal para ver esta nota en borrador.",
+          description: "Ábrelo en una pestaña normal para ver esta nota en borrador. Válido por varios meses.",
         });
       } catch (err) {
         toast.push({ status: "error", title: "No se pudo generar el enlace", description: String(err) });
