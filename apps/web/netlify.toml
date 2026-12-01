@@ -17,3 +17,10 @@
   for = "/brand-*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# ranking.ec is the canonical domain; its Netlify subdomain redirects there (avoids duplicate-content indexing).
+[[redirects]]
+  from = "https://rankingec-nuevo.netlify.app/*"
+  to = "https://ranking.ec/:splat"
+  status = 301
+  force = true
