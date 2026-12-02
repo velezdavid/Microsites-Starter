@@ -619,9 +619,9 @@ export class EditorialContent {
       });
   }
 
-  /** Latest published editions with their winner ("Resultados publicados"). */
-  publishedResults(count: number): { award: string; when: string; level: MedalLevel; winner: string; detail: string; href: string }[] {
-    return this.editionsByDate.slice(0, count).flatMap((e) => {
+  /** Editions with their winner ("Resultados publicados"); defaults to the most recently published. */
+  publishedResults(count: number, editions: Edition[] = this.editionsByDate): { award: string; when: string; level: MedalLevel; winner: string; detail: string; href: string }[] {
+    return editions.slice(0, count).flatMap((e) => {
       const r = this.topResult(e);
       if (!r) return [];
       const detail = r.position ? `1.º de ${e.total}` : (r.category ?? this.resultLabel(r));

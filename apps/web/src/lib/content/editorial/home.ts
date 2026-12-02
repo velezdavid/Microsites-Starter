@@ -1,5 +1,5 @@
 import type { EditorialBlock } from "@microsites/ui/editorial";
-import { articleHref, editionHref, eventHref, parts, type Article, type EditorialContent, type EventRecord } from "./content";
+import { articleHref, editionHref, eventHref, parts, type Article, type Edition, type EditorialContent, type EventRecord } from "./content";
 import { newsletterBlock } from "./shared";
 
 const MONTHS_SHORT = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
@@ -30,7 +30,10 @@ export function homeBlocks(c: EditorialContent): EditorialBlock[] {
 
   // The registry this week (right under the masthead, before the opening story).
   const registry: EditorialBlock[] = [{ _type: "edSectionHeader", title: "El registro esta semana", more: { label: "Ir a Rankings", href: "/rankings" } }];
-  const registryColumns = [{ width: "1.15fr", gap: 0, blocks: [{ _type: "edResultList", title: "Resultados publicados", items: c.publishedResults(3) }] as EditorialBlock[] }];
+  const curatedResults = (f.publishedResults ?? []).map((id) => c.editionById(id)).filter((e): e is Edition => !!e);
+  const registryColumns = [
+    { width: "1.15fr", gap: 0, blocks: [{ _type: "edResultList", title: "Resultados publicados", items: c.publishedResults(3, curatedResults.length ? curatedResults : undefined) }] as EditorialBlock[] },
+  ];
   if (snapshot) {
     const a = c.award(snapshot.award)!;
     registryColumns.push({

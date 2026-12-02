@@ -9,60 +9,63 @@ const { title, label, dateRange, cover, cta, href } = Astro.props;
 
 <div class="mc">
   <span class="ed-label mc__title">{title}</span>
-  <div class="mc__body">
+  <a class="mc__link" href={href} target="_blank" rel="noopener">
     <ImageFrame class="mc__cover" image={cover} ratio="3/4" label="Portada" />
-    <div class="mc__info">
-      <div>
-        <p class="mc__label">{label}</p>
-        {dateRange && <p class="mc__range">{dateRange}</p>}
-      </div>
-      <a class="mc__cta" href={href} target="_blank" rel="noopener">{cta}</a>
-    </div>
-  </div>
+    <span class="mc__cta">{cta}</span>
+  </a>
+  {
+    (label || dateRange) && (
+      <p class="mc__meta">
+        {label}
+        {label && dateRange && " · "}
+        {dateRange}
+      </p>
+    )
+  }
 </div>
 
 <style>
   .mc {
+    width: 100%;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
   .mc__title {
-    padding-bottom: 14px !important;
+    align-self: stretch;
+    text-align: left;
+    padding-bottom: 20px !important;
   }
-  .mc__body {
-    display: flex;
-    gap: 14px;
-  }
-  .mc :global(.mc__cover) {
-    width: 76px;
-    flex: none;
-  }
-  .mc__info {
+  .mc__link {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-width: 0;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
   }
-  .mc__label {
-    margin: 0;
-    font-weight: 600;
-    font-size: 15px;
+  .mc :global(.mc__cover) {
+    width: 72%;
+    max-width: 180px;
+    transition: transform var(--dur-fast) var(--ease);
   }
-  .mc__range {
-    margin: 2px 0 0;
-    font-size: 12px;
-    color: var(--ink-muted);
+  .mc__link:hover :global(.mc__cover) {
+    transform: translateY(-2px);
   }
   .mc__cta {
     font-family: var(--font-display);
-    font-size: 13px;
-    letter-spacing: 0.08em;
+    font-size: 14px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent-text);
-    text-decoration: none;
-    width: fit-content;
   }
-  .mc__cta:hover {
+  .mc__link:hover .mc__cta {
     text-decoration: underline;
+  }
+  .mc__meta {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--ink-muted);
   }
 </style>
