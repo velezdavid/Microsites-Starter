@@ -193,6 +193,14 @@ export const frontPage = defineType({
       description: "Sus primeras cinco posiciones salen en «El registro esta semana».",
     }),
     defineField({
+      name: "publishedResults",
+      title: "Resultados publicados",
+      type: "array",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "edition" }], options: { filter: sameSiteFilter } })],
+      validation: (rule) => rule.max(3).unique(),
+      description: "Vacío = las 3 ediciones publicadas más recientes.",
+    }),
+    defineField({
       name: "featuredEvent",
       title: "Evento destacado de la agenda",
       type: "reference",
