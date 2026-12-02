@@ -237,7 +237,7 @@ export const logo = defineType({
       name: "mark",
       title: "Símbolo",
       type: "string",
-      options: { list: [{ title: "Ninguno", value: "none" }, { title: "Anillos concéntricos", value: "rings" }], layout: "radio" },
+      options: { list: [{ title: "Ninguno", value: "none" }, { title: "Anillos concéntricos", value: "rings" }, { title: "Corona", value: "crown" }], layout: "radio" },
       initialValue: "none",
     }),
   ],

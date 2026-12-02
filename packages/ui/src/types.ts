@@ -58,7 +58,7 @@ export interface LogoConfig {
   /** Wordmark split in parts; parts with `accent` use the accent color. */
   wordmark: { text: string; accent?: boolean }[];
   /** Optional drawn mark next to the wordmark. */
-  mark?: { type: "rings" };
+  mark?: { type: "rings" | "crown" };
   /** Image logo; replaces the wordmark and mark when present. */
   image?: { src: string; alt: string };
 }

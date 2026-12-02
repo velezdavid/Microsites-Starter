@@ -54,7 +54,7 @@ export interface RawSite {
   seo?: { title?: string; description?: string; ogImage?: SanityImage };
   allowAiCrawlers?: boolean;
   analytics?: { gtmId?: string; ga4Id?: string; loading?: "interaction" | "immediate"; maxDelay?: number };
-  logo: { label: string; image?: SanityImage; wordmark?: { text: string; accent?: boolean }[]; mark?: "none" | "rings" };
+  logo: { label: string; image?: SanityImage; wordmark?: { text: string; accent?: boolean }[]; mark?: "none" | "rings" | "crown" };
   theme: Record<string, string>;
   catalogLabel?: string;
   header?: {
