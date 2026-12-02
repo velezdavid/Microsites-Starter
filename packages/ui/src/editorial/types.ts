@@ -205,6 +205,16 @@ export interface EdDeadlineListBlock {
   more?: EdLink;
 }
 
+export interface EdMagazineCardBlock {
+  _type: "edMagazineCard";
+  title: string;
+  label: string;
+  dateRange?: string;
+  cover: EdImage;
+  cta: string;
+  href: string;
+}
+
 export interface EdEventListBlock {
   _type: "edEventList";
   items: { day: string; month: string; name: string; place: string; href: string }[];
@@ -267,6 +277,7 @@ export type EditorialBlock =
   | EdResultListBlock
   | EdRankingSnapshotBlock
   | EdDeadlineListBlock
+  | EdMagazineCardBlock
   | EdEventListBlock
   | EdOpinionListBlock
   | EdNewsletterBlock

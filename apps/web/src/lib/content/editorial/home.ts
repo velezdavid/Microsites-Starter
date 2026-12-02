@@ -51,11 +51,24 @@ export function homeBlocks(c: EditorialContent): EditorialBlock[] {
       ],
     });
   }
-  registryColumns.push({
-    width: "",
-    gap: 0,
-    blocks: [{ _type: "edDeadlineList", title: "Convocatorias abiertas", items: c.openCalls.slice(0, 3), more: { label: "Calendario de eventos", href: "/eventos" } }],
-  });
+  const magazine = f.magazineEdition;
+  if (magazine?.pdf && magazine.cover?.asset) {
+    registryColumns.push({
+      width: "",
+      gap: 0,
+      blocks: [
+        {
+          _type: "edMagazineCard",
+          title: "Edición impresa",
+          label: magazine.label || "Última edición",
+          dateRange: magazine.dateRange,
+          cover: c.image(magazine.cover, "Portada", 300, 400),
+          cta: "Ver PDF",
+          href: magazine.pdf,
+        },
+      ],
+    });
+  }
   registry.push({ _type: "edColumns", gap: 40, columns: registryColumns.map(({ width, ...col }) => (width ? { width, ...col } : col)) });
   blocks.push({ _type: "edColumns", band: true, spaceTop: 32, columns: [{ gap: 32, blocks: registry }] });
 
