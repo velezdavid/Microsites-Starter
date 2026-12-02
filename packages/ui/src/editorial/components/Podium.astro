@@ -81,4 +81,31 @@ const { items } = Astro.props;
   .pd__change {
     font-weight: 600;
   }
+  /* Side-by-side columns crowd a wrapped two-line name against the oversized digit; a plain
+     list (one row per item) reads better once there's no room for three columns anyway. */
+  @container ed (max-width: 640px) {
+    .pd {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+    .pd__item {
+      padding: 20px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .pd__item:last-child {
+      border-bottom: 0;
+    }
+    .pd__card {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+    }
+    .pd__pos {
+      font-size: 40px;
+    }
+    .pd__text {
+      padding-bottom: 0;
+    }
+  }
 </style>
