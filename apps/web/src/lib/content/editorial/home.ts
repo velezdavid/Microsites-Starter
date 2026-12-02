@@ -55,7 +55,8 @@ export function homeBlocks(c: EditorialContent): EditorialBlock[] {
     });
   }
   const magazine = f.magazineEdition;
-  if (magazine?.pdf && magazine.cover?.asset) {
+  const magazineHref = magazine?.viewerUrl || magazine?.pdf;
+  if (magazineHref && magazine?.cover?.asset) {
     registryColumns.push({
       width: "",
       gap: 0,
@@ -66,8 +67,8 @@ export function homeBlocks(c: EditorialContent): EditorialBlock[] {
           label: magazine.label || "Última edición",
           dateRange: magazine.dateRange,
           cover: c.image(magazine.cover, "Portada", 300, 400),
-          cta: "Ver PDF",
-          href: magazine.pdf,
+          cta: "Ver edición",
+          href: magazineHref,
         },
       ],
     });

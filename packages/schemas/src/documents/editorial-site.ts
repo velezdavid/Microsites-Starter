@@ -217,6 +217,12 @@ export const frontPage = defineType({
         defineField({ name: "label", title: "Edición", type: "string", placeholder: "Ed. 01" }),
         defineField({ name: "dateRange", title: "Periodo", type: "string", placeholder: "Dic 2026 / Ene 2027" }),
         defineField({ name: "cover", title: "Portada", type: "editorialImage" }),
+        defineField({
+          name: "viewerUrl",
+          title: "Enlace al visor (p. ej. Publuu)",
+          type: "url",
+          description: "Si se llena, «Ver PDF» abre este enlace en vez del archivo subido abajo.",
+        }),
         defineField({ name: "pdf", title: "PDF", type: "file", options: { accept: "application/pdf" } }),
       ],
     }),
