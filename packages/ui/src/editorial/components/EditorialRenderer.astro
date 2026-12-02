@@ -7,6 +7,7 @@ import ArticleHeader from "./ArticleHeader.astro";
 import ArticleList from "./ArticleList.astro";
 import Breadcrumb from "./Breadcrumb.astro";
 import DeadlineList from "./DeadlineList.astro";
+import MagazineCard from "./MagazineCard.astro";
 import EventList from "./EventList.astro";
 import Figure from "./Figure.astro";
 import Mentions from "./Mentions.astro";
@@ -116,6 +117,8 @@ const columnsStyle = (b: EdColumnsBlock) => {
         return <RankingSnapshot {...b} />;
       case "edDeadlineList":
         return <DeadlineList {...b} />;
+      case "edMagazineCard":
+        return <MagazineCard {...b} />;
       case "edEventList":
         return <EventList {...b} />;
       case "edOpinionList":

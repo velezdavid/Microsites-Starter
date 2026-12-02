@@ -200,6 +200,18 @@ export const frontPage = defineType({
       options: { filter: sameSiteFilter },
       description: "Vacío = la próxima gala con ficha propia.",
     }),
+    defineField({
+      name: "magazineEdition",
+      title: "Edición impresa",
+      type: "object",
+      description: "Reemplaza «Convocatorias abiertas» en «El registro esta semana» mientras esté lleno.",
+      fields: [
+        defineField({ name: "label", title: "Edición", type: "string", placeholder: "Ed. 01" }),
+        defineField({ name: "dateRange", title: "Periodo", type: "string", placeholder: "Dic 2026 / Ene 2027" }),
+        defineField({ name: "cover", title: "Portada", type: "editorialImage" }),
+        defineField({ name: "pdf", title: "PDF", type: "file", options: { accept: "application/pdf" } }),
+      ],
+    }),
   ],
   preview: { select: { site: "site.name" }, prepare: ({ site }) => ({ title: "Portada y destacados", subtitle: site }) },
 });
