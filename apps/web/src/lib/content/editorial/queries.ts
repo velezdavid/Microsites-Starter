@@ -18,7 +18,7 @@ export const EDITORIAL_QUERY = /* groq */ `{
     "interviews": interviews[]._ref, "report": report._ref, "analysis": analysis[]._ref, "mostRead": mostRead[]._ref,
     "featuredEdition": featuredEdition._ref, "featuredEvent": featuredEvent._ref,
     "publishedResults": publishedResults[]._ref,
-    magazineEdition{label, dateRange, "cover": cover${image}, "pdf": pdf.asset->url}
+    magazineEdition{label, dateRange, "cover": cover${image}, viewerUrl, "pdf": pdf.asset->url}
   },
   "articles": *[_type == "article" && site._ref == $siteId && defined(slug.current) && defined(publishedAt)] | order(publishedAt desc){
     _id, type, kicker, title, highlight, dek, "slug": slug.current, "authors": authors[]->{name, role},
@@ -108,7 +108,7 @@ export interface RawFront {
   featuredEdition?: string;
   featuredEvent?: string;
   publishedResults?: string[];
-  magazineEdition?: { label?: string; dateRange?: string; cover?: RawImage; pdf?: string };
+  magazineEdition?: { label?: string; dateRange?: string; cover?: RawImage; viewerUrl?: string; pdf?: string };
 }
 
 export interface RawArticle {
