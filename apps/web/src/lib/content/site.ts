@@ -84,7 +84,7 @@ function logo(site: RawSite): LogoConfig {
   return {
     label: l.label,
     wordmark: l.wordmark?.length ? l.wordmark : [{ text: site.name }],
-    mark: l.mark === "rings" ? { type: "rings" } : undefined,
+    mark: l.mark === "rings" || l.mark === "crown" ? { type: l.mark } : undefined,
     image: l.image?.asset ? { src: imageUrl(l.image, 400)!, alt: l.image.alt || site.name } : undefined,
   };
 }

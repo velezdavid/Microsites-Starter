@@ -111,7 +111,11 @@ export async function fetchEditorialSite(slug: string, preview: boolean): Promis
     lang: site.lang ?? "es",
     url: site.url,
     theme: site.theme as unknown as Theme,
-    logo: { label: site.logo.label, wordmark: site.logo.wordmark?.length ? site.logo.wordmark : [{ text: name }] },
+    logo: {
+      label: site.logo.label,
+      wordmark: site.logo.wordmark?.length ? site.logo.wordmark : [{ text: name }],
+      mark: site.logo.mark === "rings" || site.logo.mark === "crown" ? { type: site.logo.mark } : undefined,
+    },
     // No tracking on the preview site (editors are not visitors).
     analytics: {
       gtmId: isPreviewSite ? undefined : site.analytics?.gtmId || import.meta.env.PUBLIC_GTM_ID,
