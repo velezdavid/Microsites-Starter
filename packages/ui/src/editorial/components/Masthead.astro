@@ -47,6 +47,24 @@ const isCurrent = (href: string) => !!current && (current === href || current.st
     });
     el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
   });
+
+  // Nav scrolleable: marca si hay contenido oculto a cada lado y centra la sección activa.
+  document.querySelectorAll<HTMLElement>(".mh__nav").forEach((nav) => {
+    const update = () => {
+      const max = nav.scrollWidth - nav.clientWidth;
+      nav.toggleAttribute("data-more-start", nav.scrollLeft > 2);
+      nav.toggleAttribute("data-more-end", nav.scrollLeft < max - 2);
+    };
+
+    const current = nav.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+    }
+
+    update();
+    nav.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(nav);
+  });
 </script>
 
 <style>
@@ -95,5 +113,50 @@ const isCurrent = (href: string) => !!current && (current === href || current.st
   .mh__nav a[aria-current="page"] {
     color: var(--accent-text);
     border-bottom: 2px solid var(--accent);
+  }
+
+  /* ---------- Mobile: una sola línea, scroll horizontal ---------- */
+  @media (max-width: 767px) {
+    .mh__nav {
+      --fade: 48px;
+      position: relative; /* para offsetLeft en el JS */
+      flex-wrap: nowrap;
+      justify-content: flex-start; /* con center, los primeros items quedan inalcanzables */
+      gap: 0 22px;
+      padding-right: 0; /* los items llegan hasta el borde y se cortan */
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mh__nav::-webkit-scrollbar {
+      display: none;
+    }
+    .mh__nav a {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+    /* Espacio al final para que el último item no quede pegado al borde */
+    .mh__nav::after {
+      content: "";
+      flex: 0 0 var(--gutter);
+    }
+
+    /* Difuminado en el lado donde hay más contenido */
+    .mh__nav[data-more-end] {
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+    }
+    .mh__nav[data-more-start] {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+    }
+    .mh__nav[data-more-start][data-more-end] {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--fade),
+        #000 calc(100% - var(--fade)),
+        transparent
+      );
+    }
   }
 </style>
